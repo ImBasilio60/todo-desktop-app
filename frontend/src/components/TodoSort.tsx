@@ -1,4 +1,5 @@
-import type { TodoSortField, TodoSortDirection } from "../types/todo";
+import { TodoSortField } from "../types/todo";
+import type { TodoSortDirection } from "../types/todo";
 
 interface TodoSortProps {
   sortField: TodoSortField;
@@ -8,9 +9,9 @@ interface TodoSortProps {
 }
 
 const fieldOptions: { value: TodoSortField; label: string }[] = [
-  { value: "created_at", label: "Date de création" },
-  { value: "updated_at", label: "Date de modification" },
-  { value: "title", label: "Titre" },
+  { value: TodoSortField.CREATED_AT, label: "Date de création" },
+  { value: TodoSortField.UPDATED_AT, label: "Date de modification" },
+  { value: TodoSortField.TITLE, label: "Titre" },
 ];
 
 export function TodoSort({

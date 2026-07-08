@@ -4,10 +4,9 @@ import type {
   Todo,
   TodoFormData,
   TodoUpdateData,
-  TodoFilterStatus,
-  TodoSortField,
   TodoSortDirection,
 } from "../types/todo";
+import { TodoFilterStatus, TodoSortField } from "../types/todo";
 import { ERROR_MESSAGES } from "../utils/constants";
 
 interface UseTodosReturn {
@@ -35,8 +34,8 @@ export function useTodos(): UseTodosReturn {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [totalCount, setTotalCount] = useState(0);
-  const [filterStatus, setFilterStatus] = useState<TodoFilterStatus>("all");
-  const [sortField, setSortField] = useState<TodoSortField>("created_at");
+  const [filterStatus, setFilterStatus] = useState<TodoFilterStatus>(TodoFilterStatus.ALL);
+  const [sortField, setSortField] = useState<TodoSortField>(TodoSortField.CREATED_AT);
   const [sortDirection, setSortDirection] = useState<TodoSortDirection>("-");
   const [searchQuery, setSearchQuery] = useState("");
 

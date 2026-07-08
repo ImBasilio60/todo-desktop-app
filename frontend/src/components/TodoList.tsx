@@ -1,5 +1,6 @@
 import { useState } from "react";
-import type { Todo } from "../types/todo";
+import type { Todo, TodoFormData } from "../types/todo";
+import { TodoFilterStatus } from "../types/todo";
 import { TodoItem } from "./TodoItem";
 import { TodoForm } from "./TodoForm";
 import { TodoFilter } from "./TodoFilter";
@@ -34,7 +35,7 @@ export function TodoList() {
     setEditingTodo(todo);
   };
 
-  const handleEditSubmit = async (data: { title: string; description: string }) => {
+  const handleEditSubmit = async (data: TodoFormData) => {
     if (!editingTodo) return;
     await updateTodo(editingTodo.id, data);
     setEditingTodo(null);
@@ -85,7 +86,7 @@ export function TodoList() {
         <LoadingSpinner message="Chargement des tâches..." />
       ) : todos.length === 0 ? (
         <p className="empty-state">
-          {searchQuery || filterStatus !== "all"
+          {searchQuery || filterStatus !== TodoFilterStatus.ALL
             ? "Aucune tâche ne correspond aux critères."
             : "Aucune tâche pour le moment. Ajoutez-en une !"}
         </p>

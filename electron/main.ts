@@ -24,16 +24,48 @@ function getFrontendDir(): string {
   return path.join(process.resourcesPath, "frontend");
 }
 
-function startDjangoBackend(): void {
+function runDjango(args: string[], env: NodeJS.ProcessEnv): Promise<void> {
   const backendDir = getBackendDir();
-  const pythonBin = isDev
-    ? path.join(backendDir, "venv", "bin", "python")
-    : path.join(process.resourcesPath, "python", "python");
+  const pythonBin = path.join(backendDir, "venv", "bin", "python");
+  return new Promise((resolve, reject) => {
+    const proc = spawn(pythonBin, args, {
+      cwd: backendDir,
+      stdio: ["ignore", "pipe", "pipe"],
+      env,
+    });
+    proc.on("error", reject);
+    proc.on("exit", (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`exit code ${code}`));
+    });
+    proc.stdout?.on("data", (d: Buffer) => console.log(`[Django] ${d.toString().trim()}`));
+    proc.stderr?.on("data", (d: Buffer) => console.error(`[Django] ${d.toString().trim()}`));
+  });
+}
 
+async function startDjangoBackend(): Promise<void> {
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    DJANGO_PORT: "8000",
+    DJANGO_DATA_DIR: app.getPath("userData"),
+    DJANGO_DEBUG: "False",
+    DJANGO_SECRET_KEY: process.env.DJANGO_SECRET_KEY || "todo-desktop-prod-key",
+    DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1",
+    DJANGO_CORS_ORIGINS: "http://localhost:5173,http://localhost:8000,file://",
+  };
+
+  try {
+    await runDjango(["manage.py", "migrate", "--noinput"], env);
+  } catch (e) {
+    console.error("Migration failed:", e);
+  }
+
+  const backendDir = getBackendDir();
+  const pythonBin = path.join(backendDir, "venv", "bin", "python");
   djangoProcess = spawn(pythonBin, ["manage.py", "runserver", "8000"], {
     cwd: backendDir,
     stdio: ["ignore", "pipe", "pipe"],
-    env: { ...process.env, DJANGO_PORT: "8000" },
+    env,
   });
 
   djangoProcess.stdout?.on("data", (data: Buffer) => {
@@ -110,7 +142,7 @@ function waitForBackend(url: string, retries = 30, interval = 1000): Promise<voi
 }
 
 app.whenReady().then(async () => {
-  startDjangoBackend();
+  await startDjangoBackend();
   try {
     await waitForBackend(DEV_BACKEND_URL, 30, 1000);
   } catch (e) {

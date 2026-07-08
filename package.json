@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Application To-Do Desktop avec Django REST Framework + React + Electron",
+  "main": "dist-electron/main.js",
   "scripts": {
     "backend:install": "cd backend && python -m venv venv && ./venv/bin/pip install -r requirements.txt",
     "backend:migrate": "cd backend && ./venv/bin/python manage.py migrate",
@@ -12,17 +13,48 @@
     "frontend:dev": "cd frontend && npm run dev",
     "frontend:build": "cd frontend && npm run build",
     "electron:dev": "npx tsc -p electron/tsconfig.json && electron .",
-    "electron:build": "cd electron && npx tsc",
+    "electron:build": "npx tsc -p electron/tsconfig.json",
     "setup": "npm run backend:install && npm run backend:migrate && npm run frontend:install",
     "dev:backend": "npm run backend:start",
     "dev:frontend": "npm run frontend:dev",
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
     "test": "npm run backend:test",
-    "build": "npm run frontend:build && npm run electron:build"
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "bash scripts/build-backend.sh",
+    "dist": "npm run build:frontend && npm run electron:build && npm run build:backend && electron-builder",
+    "dist:linux": "npm run build:frontend && npm run electron:build && npm run build:backend && electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.todo-desktop.app",
+    "productName": "Todo Desktop",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist-electron/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend-dist",
+        "to": "backend",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "frontend/dist",
+        "to": "frontend",
+        "filter": ["**/*"]
+      }
+    ],
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Utility",
+      "icon": "build/icon.png"
+    }
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
     "electron": "^31.7.7",
-  "typescript": "^5.5.3"
+    "electron-builder": "^24.13.3",
+    "typescript": "^5.5.3"
   }
 }

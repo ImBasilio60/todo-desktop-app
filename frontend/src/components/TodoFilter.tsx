@@ -1,4 +1,4 @@
-import type { TodoFilterStatus } from "../types/todo";
+import { TodoFilterStatus } from "../types/todo";
 
 interface TodoFilterProps {
   value: TodoFilterStatus;
@@ -6,9 +6,9 @@ interface TodoFilterProps {
 }
 
 const options: { value: TodoFilterStatus; label: string }[] = [
-  { value: "all", label: "Toutes" },
-  { value: "pending", label: "En cours" },
-  { value: "completed", label: "Terminées" },
+  { value: TodoFilterStatus.ALL, label: "Toutes" },
+  { value: TodoFilterStatus.PENDING, label: "En cours" },
+  { value: TodoFilterStatus.COMPLETED, label: "Terminées" },
 ];
 
 export function TodoFilter({ value, onChange }: TodoFilterProps) {
