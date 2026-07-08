@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+*.egg
+*.sqlite3
+backend/venv/
+backend/staticfiles/
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+electron/node_modules/
+dist-electron/
+
+# Environment
+.env
+backend/.env
+frontend/.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Build
+*.dmg
+*.exe
+*.AppImage
+release/

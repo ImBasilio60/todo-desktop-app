@@ -1,0 +1,28 @@
+{
+  "name": "todo-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application To-Do Desktop avec Django REST Framework + React + Electron",
+  "scripts": {
+    "backend:install": "cd backend && python -m venv venv && ./venv/bin/pip install -r requirements.txt",
+    "backend:migrate": "cd backend && ./venv/bin/python manage.py migrate",
+    "backend:start": "cd backend && ./venv/bin/python manage.py runserver 8000",
+    "backend:test": "cd backend && ./venv/bin/python manage.py test",
+    "frontend:install": "cd frontend && npm install",
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build",
+    "electron:dev": "npx tsc -p electron/tsconfig.json && electron .",
+    "electron:build": "cd electron && npx tsc",
+    "setup": "npm run backend:install && npm run backend:migrate && npm run frontend:install",
+    "dev:backend": "npm run backend:start",
+    "dev:frontend": "npm run frontend:dev",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "test": "npm run backend:test",
+    "build": "npm run frontend:build && npm run electron:build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^31.7.7",
+  "typescript": "^5.5.3"
+  }
+}
